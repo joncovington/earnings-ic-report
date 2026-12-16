@@ -102,11 +102,27 @@ The square root of the event variance is the report's one-standard-deviation mov
 </ul>
 
 
-<h2>Follow-up: exit rules tested on the recorded prices</h2>
-<p>After this report, the suggested exit changes were replayed against every trade's recorded prices (cherrypick #2106). Only prices a real close could have used were counted: after the entry day, after 09:40, and with the position priced.</p>
+<h2>The optimization: two entry filters</h2>
+<p>Taking this season's findings together with the exit replay, the best-supported change is to skip two kinds of entry and leave the exits alone.</p>
+<div class="wrap"><table><thead><tr><th></th><th>Condor</th><th>Fly</th></tr></thead><tbody>
+<tr><td>Rule</td><td>Skip dispersion ≥ 0.10, or IV/RV &lt; 1.3 with implied move &lt; 0.9× the usual move</td><td>Skip dispersion ≥ 0.10</td></tr>
+<tr><td>Trades skipped</td><td class="n">20 of 71</td><td class="n">6 of 82</td></tr>
+<tr><td>Net of the skipped trades</td><td class="n neg-t">−$1,316</td><td class="n neg-t">−$1,541</td></tr>
+<tr><td>Net P&amp;L, actual → filtered</td><td class="n">+$6,315 → <b>+$7,631</b></td><td class="n">+$9,278 → <b>+$10,819</b></td></tr>
+<tr><td>Return on capital at risk</td><td class="n">8.1% → <b>15.9%</b></td><td class="n">5.8% → <b>7.7%</b></td></tr>
+</tbody></table></div>
 <ul>
-<li><b>Trailing profit protection doesn't help.</b> Under the current rules (trades from Nov 6), closing at breakeven after reaching half the target changed one condor and one fly trade, both for the worse, and closing at half the peak was clearly worse for both strategies (−$4 to −$87 per trade for the condor, −$4 to −$113 for the fly, 90% range). It cuts winners short.</li>
-<li><b>Shorter holds don't help.</b> Closing after 1 or 2 days was no better than the current 3-session cap for either strategy.</li>
+<li><b>Why these two:</b> they are the only findings that also hold on the longer history back to July. There too, the trades each filter skips lost money for both strategies.</li>
+<li><b>Exits stay as they are:</b> 50% target, 1.5× stop, 3-session cap (see the follow-up below).</li>
+<li><b>Not adopted:</b> position-size limits (on the longer history the trades they'd skip made money), avoiding 2-day expiries (possibly just which names reported which weeks), and anything aimed at overnight gaps (no exit rule reaches them).</li>
+<li><b>What happens next:</b> the thresholds were chosen on this season's trades, so the table is optimistic. The filters are being scored forward from Dec 16 over the next 70 trades per strategy, and a separate filtered paper arm is being set up to trade them beside the unchanged control.</li>
+</ul>
+
+<h2>Follow-up: exit rules tested on the recorded prices</h2>
+<p>After this report, the suggested exit changes were replayed against the recorded prices of every trade entered from Oct 26 (cherrypick #2106). Only prices a real close could have used were counted: after the entry day, after 09:40, and with the position priced.</p>
+<ul>
+<li><b>Trailing profit protection didn't help under the current rules.</b> Over all replayed trades (from Oct 26) it was mixed: closing at half the peak added about +$1,900 for the fly and cost about $900 for the condor. All of the gain came before the Nov 6 rule changes, mostly from one fly trade (DDOG). From Nov 6 every trailing and hold rule lost money for both strategies, and closing at half the peak was clearly worse (−$4 to −$87 per trade for the condor, −$4 to −$113 for the fly, 90% range). The replay can't see when a wide quote would have blocked a close, so its early exits look better than they were.</li>
+<li><b>Shorter holds didn't help under the current rules.</b> From Nov 6, closing after 1 or 2 days lost money against the current 3-session cap for both strategies.</li>
 <li><b>The "give-back" losses were mostly a gate problem.</b> Before Oct 30, a close held back by a wide quote could wait indefinitely. Since Oct 30 it's taken after 30 minutes, and since Nov 6 no losing trade has peaked between half its target and its target at a tradable price.</li>
 </ul>
 \1 82 trades in one season, with several rule changes inside it (Oct 28 universe, Oct 30 exit patience, Nov 6 expected-move method and exits). Each band is a few dozen trades at most. Every suggestion here is a hypothesis for a declared test, not a change to the running strategy.</p>
