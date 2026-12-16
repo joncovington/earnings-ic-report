@@ -90,14 +90,14 @@ The square root of the event variance is the report's one-standard-deviation mov
 <li><b>Skip dispersion ≥ 0.10:</b> 6 trades, −$1,541 (DDOG, NBIS). The configured 0.20 limit doesn't bind. The condor showed the same pattern.</li>
 <li><b>Day-4 losses were a gate problem:</b> GE and MMM (−$1,206 together) hit the 3-session cap on day 3, but the wide-quote check held the close for over 100 ticks, before the Oct 30 fix. They don't argue for a shorter hold.</li>
 <li><b>Watch 4-DTE entries:</b> 25 trades, −$482, while 1-DTE averaged +$513. The extra days of time value don't pay for the extra exposure.</li>
-<li><b>Size the big credits carefully.</b> The three worst losses each risked $2,900–4,850. The ≥ $2,500 band still made money (+$4,580), but its worst trade (ADI, −$2,807) took back 15% of that alone.</li>
+<li><b>Size the big credits carefully.</b> The three worst losses each risked $2,900–4,850. The ≥ $2,500 band still made money (+$4,580), but its worst trade (ADI, −$2,807) took back 15% of that alone. <i>Not adopted: on the longer history the trades a size limit would skip made money (see the optimization below).</i></li>
 </ol>
 
 <h2>Improving outcomes</h2>
 <ul>
 <li><b>Take day-1 profits.</b> Unlike the condor, the fly earns most on day 1 (+$176 avg over 37 trades). 2–3 day holds still pay (+$100), and replaying 1- or 2-day caps on the recorded prices did no better than the current 3-session cap.</li>
 <li><b>Favor IV/RV ≥ 1.6</b> (+$200/trade) and 1-DTE front expiries (+$513/trade).</li>
-<li><b>Drop the small trades:</b> under $1,500 at risk was 38 trades for +$400 total. Nearly all the money came from $1,500 and up.</li>
+<li><b>Drop the small trades:</b> under $1,500 at risk was 38 trades for +$400 total. Nearly all the money came from $1,500 and up. <i>Not adopted: on the longer history the trades a size limit would skip made money (see the optimization below).</i></li>
 <li><b>The new expected move helps:</b> trades from Nov 6, under the event-variance expected move, averaged +$201 against +$73 before. That's 26 trades, so keep watching it.</li>
 </ul>
 
