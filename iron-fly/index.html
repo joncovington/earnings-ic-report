@@ -49,6 +49,20 @@ li{margin:4px 0}a{color:var(--pos)}
 </ul>
 <p>Over the 82 trades the model charged <b>$1,893 in slippage</b> and <b>$420 in fees</b>, $2,313 in total, about 20% of the gross P&amp;L. All P&amp;L on this page is after those costs. Real fills on wide single-name earnings chains can be worse than mid minus 12.5% of the spread, especially at the open after the release, so treat the totals as optimistic by an unknown amount.</p>
 
+<h2>How the expected move is calculated</h2>
+<p>The expected move is the suite's estimate of how far the stock will move on the report, in dollars. The condor sells its short strikes at spot ± the expected move. The fly sells at the money, and its entry floor and screens read the same number. Trades before Nov 6 used the old method and trades from Nov 6 use the new one.</p>
+<ul>
+<li><b>Old method (to Nov 5): 0.85 × the front straddle.</b> Add the mid prices of the at-the-money call and put in the first expiry after the report, then take 85%. It's simple, but the straddle also carries the ordinary day-to-day time value up to expiry, so the more days the front expiry has left, the more it overstates the report's own move.</li>
+<li><b>New method (from Nov 6): event variance from two expiries.</b> It takes the at-the-money IV of the front expiry (the first one on or after the reaction day) and of a back expiry at least 21 days later. Both contain the report once. Each expiry's total variance is IV² × time (calendar days ÷ 365). Assuming one shared everyday volatility plus one jump on the report day gives two equations with two unknowns:
+<ul>
+<li>everyday variance rate = (back total variance − front total variance) ÷ (back time − front time)</li>
+<li>event variance = front total variance − everyday rate × front time</li>
+</ul>
+The square root of the event variance is the report's one-standard-deviation move as a fraction of spot. It's converted to straddle terms (× √(2/π) ≈ 0.80, what an at-the-money straddle pays per standard deviation), then × 0.85 and × spot, so it sits on the same scale as the old number and the strike placement calibrated on it.</li>
+<li><b>Fallback:</b> when an IV is missing or the term structure can't hold an event (the back's total variance isn't above the front's, or the front carries no event premium), the trade uses 0.85 × the front straddle and records why.</li>
+</ul>
+<p>Example (ADBE, Dec 9): the front straddle was $17.34, so the old method gives $14.74. The event-variance method gave $16.44, 7.9% of spot, and the condor's shorts went about that far either side.</p>
+
 <div class="kpis"><div class="kpi"><div class="k">Trades</div><div class="v">82</div></div><div class="kpi"><div class="k">Win rate</div><div class="v">63%</div></div><div class="kpi"><div class="k">Net P&L</div><div class="v">+$9,278</div></div><div class="kpi"><div class="k">Avg win / avg loss</div><div class="v">+$428 / −$433</div></div><div class="kpi"><div class="k">Profit factor</div><div class="v">1.72</div></div><div class="kpi"><div class="k">Top-3 losses share of all losses</div><div class="v">44%</div></div><div class="kpi"><div class="k">Max drawdown</div><div class="v">−$3,178</div></div><div class="kpi"><div class="k">If losses held to 0.5× credit</div><div class="v">+$12,473</div></div></div>
 
 <h2>Cumulative net P&amp;L</h2>
