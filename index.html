@@ -37,6 +37,18 @@ li{margin:4px 0}
 <li><b>Other exits:</b> pin guard in the last hour, assignment-risk exit, expiry-day close at 15:20 ET.</li>
 </ul>
 
+<h2>Fill and cost model</h2>
+<p>These are paper trades, priced from live broker quotes for each leg at the moment of the decision.</p>
+<ul>
+<li><b>Entry fill:</b> every leg at its mid (halfway between bid and ask).</li>
+<li><b>Slippage on entry:</b> 12.5% of each leg's bid-ask spread, capped at 15% of the leg's mid, charged as a cost against the trade.</li>
+<li><b>Exit fill, trades entered from Oct 26:</b> every leg at mid, with the same 12.5%-of-spread slippage charged as a cost (49 trades).</li>
+<li><b>Exit fill, trades entered before Oct 26:</b> the natural side, buying shorts back at the ask and selling longs at the bid. That already gives up the spread, so no extra slippage is charged (22 trades).</li>
+<li><b>Fees:</b> modeled on the broker's schedule, at $1.00 per contract to open (capped at $10 a leg) and $0 to close, plus about $0.14 per contract each way in clearing and regulatory fees.</li>
+<li><b>Exit gates:</b> a close is held back when a leg's quote is too wide (wide in both percent and dollars), then taken at its own price after 30 minutes. On expiry day every position closes at 15:20 ET at the market.</li>
+</ul>
+<p>Over the 71 trades the model charged <b>$1,462 in slippage</b> and <b>$363 in fees</b>, $1,825 in total, about 22% of the gross P&amp;L. All P&amp;L on this page is after those costs. Real fills on wide single-name earnings chains can be worse than mid minus 12.5% of the spread, especially at the open after the release, so treat the totals as optimistic by an unknown amount.</p>
+
 <div class="kpis"><div class="kpi"><div class="k">Trades</div><div class="v">71</div></div><div class="kpi"><div class="k">Win rate</div><div class="v">72%</div></div><div class="kpi"><div class="k">Net P&L</div><div class="v">+$6,315</div></div><div class="kpi"><div class="k">Avg win / avg loss</div><div class="v">+$303 / −$456</div></div><div class="kpi"><div class="k">Profit factor</div><div class="v">1.69</div></div><div class="kpi"><div class="k">Top-3 losses share of all losses</div><div class="v">57%</div></div><div class="kpi"><div class="k">Max drawdown</div><div class="v">−$2,852</div></div><div class="kpi"><div class="k">If losses held to 0.5× credit</div><div class="v">+$11,215</div></div></div>
 
 <h2>Cumulative net P&amp;L</h2>
